@@ -1,0 +1,13 @@
+{
+  "name": "ALVANTEO",
+  "short_name": "ALVANTEO",
+  "description": "Sites, agenda e automação para pequenos negócios.",
+  "start_url": "/",
+  "display": "browser",
+  "lang": "pt-BR",
+  "background_color": "#14161C",
+  "theme_color": "#14161C",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
