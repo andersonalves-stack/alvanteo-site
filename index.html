@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ALVANTEO | Sites, agenda e automação para pequenos negócios</title>
-  <meta name="description" content="Escolha o seu negócio e a sua dor e veja na hora a tela que resolve. Sites, agenda online, WhatsApp automático e painéis para pequenos negócios.">
+  <meta name="description" content="Do caderno para a tela. Sites, agenda online, WhatsApp automático e painéis para pequenos negócios. Escolha o seu negócio e veja a tela na hora.">
   <link rel="canonical" href="https://alvanteo.com.br/">
   <meta name="theme-color" content="#14161C">
   <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="ALVANTEO">
   <meta property="og:url" content="https://alvanteo.com.br/">
   <meta property="og:title" content="ALVANTEO | Sites, agenda e automação para pequenos negócios">
-  <meta property="og:description" content="Escolha o seu negócio e a sua dor e veja na hora a tela que resolve. Sites, agenda online, WhatsApp automático e painéis para pequenos negócios.">
+  <meta property="og:description" content="Do caderno para a tela. Escolha o seu negócio e veja na hora a tela que resolve.">
   <meta property="og:image" content="https://alvanteo.com.br/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,113 +29,171 @@
 <body>
   <a class="pular" href="#montador">Pular para o montador</a>
 
-  <!-- 0. Barra fixa -->
-  <header class="barra">
+  <!-- Barra fixa -->
+  <header class="barra" id="barra">
     <div class="barra__in">
-      <a class="barra__logo" href="#topo"><img src="logo.svg" alt="ALVANTEO" width="168" height="26"></a>
+      <a class="barra__logo" href="#topo"><img src="logo.svg" alt="ALVANTEO" width="150" height="23"></a>
+      <nav class="barra__nav" aria-label="Seções">
+        <a href="#solucoes">Soluções</a>
+        <a href="#processo">Como funciona</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
       <a class="botao botao--acao botao--peq" data-wa href="https://instagram.com/alvanteo.studio">Falar no WhatsApp</a>
     </div>
   </header>
 
   <main>
     <!-- 1. Topo -->
-    <section class="topo escuro grade" id="topo" aria-labelledby="titulo">
-      <div class="topo__in">
-        <div class="topo__texto">
-          <p class="rotulo">Estúdio brasileiro de tecnologia</p>
-          <h1 id="titulo" class="titulo-xl">Sites, agenda e automação para pequenos negócios.</h1>
-          <p class="topo__sub">Escolha o seu negócio e a sua dor. A tela aparece na hora.</p>
+    <section class="topo" id="topo" aria-labelledby="titulo">
+      <div class="topo__fundo" aria-hidden="true"></div>
+      <div class="caixa topo__in">
+        <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>Pequenos negócios · escopo fechado</p>
+        <h1 id="titulo" class="topo__titulo">Do caderno<br><span class="topo__acento">para a tela.</span></h1>
+        <p class="topo__sub">Sites, agenda online, WhatsApp automático e painéis para pequenos negócios. Escolha o seu negócio e veja a tela pronta na hora.</p>
+        <div class="topo__botoes">
+          <a class="botao botao--acao botao--grande" href="#montador">Montar a minha tela <span aria-hidden="true">↓</span></a>
+          <a class="botao botao--fantasma botao--grande" data-wa href="https://instagram.com/alvanteo.studio">Falar no WhatsApp</a>
         </div>
 
         <!-- Montador -->
-        <div class="mont" id="montador">
+        <div class="mont" id="montador" data-passo="1">
           <div class="mont__barra">
+            <p class="mont__nome"><span class="mont__simbolo" aria-hidden="true">≥</span> montador</p>
+            <ol class="mont__trilha" aria-hidden="true">
+              <li class="ativo">Negócio</li><li>Tarefa</li><li>Tela</li>
+            </ol>
             <p class="mont__passo"><span class="sr-only">Passo </span><span id="mont-n">1</span><span aria-hidden="true">/</span><span class="sr-only"> de </span>3</p>
-            <button type="button" class="mont__voltar" id="mont-voltar" hidden>
-              <span aria-hidden="true">←</span> voltar
-            </button>
           </div>
 
-          <div class="mont__painel" id="passo-1">
-            <h2 class="mont__titulo" tabindex="-1">Qual é o seu negócio?</h2>
-            <p class="mont__nota" id="mont-pre" hidden></p>
-            <div class="mont__opcoes mont__opcoes--neg" id="lista-negocios" role="group" aria-label="Tipo de negócio"></div>
-          </div>
+          <div class="mont__corpo">
+            <div class="mont__lado">
+              <button type="button" class="mont__voltar" id="mont-voltar" hidden><span aria-hidden="true">←</span> voltar</button>
 
-          <div class="mont__painel" id="passo-2" hidden>
-            <h2 class="mont__titulo" tabindex="-1">O que mais toma o seu tempo?</h2>
-            <div class="mont__opcoes mont__opcoes--dor" id="lista-dores" role="group" aria-label="O que mais toma o seu tempo"></div>
-          </div>
-
-          <div class="mont__painel" id="passo-3" hidden>
-            <h2 class="mont__titulo sr-only" tabindex="-1" id="res-titulo">Sua tela</h2>
-            <div class="res">
-              <div class="cel" aria-hidden="true">
-                <div class="cel__tela" id="cel-tela"></div>
+              <div class="mont__painel" id="passo-1">
+                <h2 class="mont__titulo" tabindex="-1">Qual é o seu negócio?</h2>
+                <p class="mont__nota" id="mont-pre" hidden></p>
+                <div class="mont__opcoes mont__opcoes--neg" id="lista-negocios" role="group" aria-label="Tipo de negócio"></div>
               </div>
-              <div class="res__info">
-                <p class="rotulo rotulo--claro">A sua tela</p>
-                <p class="res__nome" id="res-nome"></p>
-                <ul class="res__itens" id="res-itens"></ul>
-                <a class="botao botao--acao botao--grande" id="res-botao" data-wa href="https://instagram.com/alvanteo.studio">Quero isso no meu negócio</a>
-                <p class="res__nota">Prazo e valor fechados por escrito, antes de começar.</p>
+
+              <div class="mont__painel" id="passo-2" hidden>
+                <h2 class="mont__titulo" tabindex="-1">O que mais toma o seu tempo?</h2>
+                <div class="mont__opcoes mont__opcoes--dor" id="lista-dores" role="group" aria-label="O que mais toma o seu tempo"></div>
+              </div>
+
+              <div class="mont__painel" id="passo-3" hidden>
+                <h2 class="mont__titulo sr-only" tabindex="-1" id="res-titulo">Sua tela</h2>
+                <div class="res__info">
+                  <p class="rotulo">A sua tela</p>
+                  <p class="res__nome" id="res-nome"></p>
+                  <ul class="res__itens" id="res-itens"></ul>
+                  <a class="botao botao--acao botao--grande" id="res-botao" data-wa href="https://instagram.com/alvanteo.studio">Quero isso no meu negócio</a>
+                  <p class="res__nota">Prazo e valor fechados por escrito, antes de começar.</p>
+                </div>
+              </div>
+
+              <noscript>
+                <p class="mont__semjs">O montador precisa de JavaScript. Veja os conceitos no <a href="https://instagram.com/alvanteo.studio">Instagram @alvanteo.studio</a>.</p>
+              </noscript>
+              <p class="sr-only" id="mont-aviso" aria-live="polite"></p>
+            </div>
+
+            <div class="mont__palco" aria-hidden="true">
+              <div class="etq etq--neg"><span>Negócio</span><b id="etq-neg">—</b></div>
+              <div class="etq etq--dor"><span>Tarefa</span><b id="etq-dor">—</b></div>
+              <div class="etq etq--tela"><span>Tela</span><b id="etq-tela">—</b></div>
+              <div class="cel">
+                <div class="cel__tela" id="cel-tela"></div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
-          <noscript>
-            <p class="mont__semjs">O montador precisa de JavaScript. Veja os conceitos no <a href="https://instagram.com/alvanteo.studio">Instagram @alvanteo.studio</a>.</p>
-          </noscript>
-          <p class="sr-only" id="mont-aviso" aria-live="polite"></p>
+      <!-- Faixa de segmentos -->
+      <div class="segmentos" aria-label="Para quem a gente monta">
+        <p class="segmentos__rot">Telas para</p>
+        <div class="segmentos__trilho">
+          <ul class="segmentos__lista">
+            <li>Barbearias</li><li>Clínicas</li><li>Academias</li><li>Oficinas</li><li>Confeitarias</li><li>Salões</li><li>Lojas</li><li>Restaurantes</li><li>Estúdios</li><li>Consultórios</li>
+          </ul>
+          <ul class="segmentos__lista" aria-hidden="true">
+            <li>Barbearias</li><li>Clínicas</li><li>Academias</li><li>Oficinas</li><li>Confeitarias</li><li>Salões</li><li>Lojas</li><li>Restaurantes</li><li>Estúdios</li><li>Consultórios</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 2. Frase em dois tons -->
-    <section class="frase claro" aria-label="O que a ALVANTEO resolve">
-      <div class="caixa">
+    <!-- 2. Frase com o "antes" flutuando -->
+    <section class="frase" aria-label="O que a ALVANTEO resolve">
+      <div class="frase__painel">
+        <div class="frase__caos" aria-hidden="true">
+          <div class="nota nota--1"><span>Caderno</span><b>Agenda de terça, rasurada</b></div>
+          <div class="nota nota--2"><span>Arquivo</span><b>planilha_final_v3.xlsx</b></div>
+          <div class="nota nota--3"><span>WhatsApp · hoje</span><b>“Que horas abre?” ×23</b></div>
+          <div class="nota nota--4"><span>Caixa</span><b>Quem pagou? R$ ???</b></div>
+          <div class="nota nota--5"><span>Recado</span><b>Ligar para remarcar o João</b></div>
+        </div>
         <p class="frase__texto revelar"><span class="frase__forte">Seu negócio já funciona.</span> <span class="frase__fraca">O que falta é a tela que tira o caderno, a planilha e a mensagem repetida do seu dia.</span></p>
       </div>
     </section>
 
     <!-- 3. O que a gente monta -->
-    <section class="solucoes claro" id="solucoes" aria-labelledby="t-solucoes">
+    <section class="solucoes" id="solucoes" aria-labelledby="t-solucoes">
       <div class="caixa">
-        <p class="rotulo rotulo--aco revelar">Soluções</p>
-        <h2 id="t-solucoes" class="titulo-l revelar">O que a gente monta</h2>
+        <div class="cabeca revelar">
+          <p class="rotulo rotulo--aco">Soluções</p>
+          <h2 id="t-solucoes" class="titulo-l">Cinco telas que tiram trabalho do seu dia.</h2>
+          <p class="cabeca__sub">Cada uma resolve uma dor, com escopo fechado. Toque em “Montar esta” e veja como fica no seu negócio.</p>
+        </div>
         <ul class="cartoes" id="lista-cartoes"></ul>
         <noscript><p>Veja cada solução funcionando no <a href="https://instagram.com/alvanteo.studio">Instagram @alvanteo.studio</a>.</p></noscript>
       </div>
     </section>
 
     <!-- 4. Como funciona -->
-    <section class="passos escuro grade" aria-labelledby="t-passos">
+    <section class="processo" id="processo" aria-labelledby="t-processo">
       <div class="caixa">
-        <p class="rotulo revelar">Processo</p>
-        <h2 id="t-passos" class="titulo-l revelar">Como funciona</h2>
-        <ol class="passos__lista">
-          <li class="passo revelar"><span class="passo__n">01</span><p><strong>Conversa:</strong> você conta como faz hoje, no WhatsApp.</p></li>
-          <li class="passo revelar"><span class="passo__n">02</span><p><strong>Escopo fechado:</strong> por escrito, o que entra, o que não entra e quantas revisões.</p></li>
-          <li class="passo revelar"><span class="passo__n">03</span><p><strong>Produção:</strong> um sinal para começar e um prazo curto, combinado antes.</p></li>
-          <li class="passo revelar"><span class="passo__n">04</span><p><strong>Entrega:</strong> a tela funcionando e o restante no fim.</p></li>
+        <div class="cabeca revelar">
+          <p class="rotulo">Processo</p>
+          <h2 id="t-processo" class="titulo-l">Do primeiro oi à tela funcionando.</h2>
+        </div>
+        <ol class="etapas">
+          <li class="etapa revelar"><span class="etapa__n">01</span><h3>Conversa</h3><p>Você conta no WhatsApp como faz hoje. Sem formulário, sem reunião longa.</p></li>
+          <li class="etapa revelar"><span class="etapa__n">02</span><h3>Escopo fechado</h3><p>Por escrito: o que entra, o que não entra, prazo, valor e quantas revisões.</p></li>
+          <li class="etapa revelar"><span class="etapa__n">03</span><h3>Produção</h3><p>Um sinal para começar e um prazo curto, combinado antes. Você acompanha.</p></li>
+          <li class="etapa revelar"><span class="etapa__n">04</span><h3>Entrega</h3><p>A tela funcionando no seu negócio. O restante do valor só no fim.</p></li>
         </ol>
+        <ul class="garantias revelar">
+          <li>Prazo e valor por escrito antes de começar</li>
+          <li>Feito primeiro para o celular</li>
+          <li>Ajustes combinados incluídos</li>
+        </ul>
       </div>
     </section>
 
-    <!-- 5. Faixa Instagram -->
-    <section class="faixa claro" aria-labelledby="t-faixa">
-      <div class="caixa faixa__in revelar">
-        <div>
-          <h2 id="t-faixa" class="titulo-m">Toda semana tem conceito novo</h2>
-          <p class="faixa__texto">Toda semana a gente mostra no Instagram um conceito novo para um tipo de negócio.</p>
+    <!-- 5. Conceitos do Instagram -->
+    <section class="conceitos" aria-labelledby="t-conceitos">
+      <div class="caixa">
+        <div class="conceitos__topo revelar">
+          <div>
+            <p class="rotulo rotulo--aco">Toda semana, um conceito novo</p>
+            <h2 id="t-conceitos" class="titulo-l">Veja telas para negócios como o seu.</h2>
+          </div>
+          <a class="botao botao--escuro" href="https://instagram.com/alvanteo.studio" rel="noopener">Ver no Instagram <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="botao botao--contorno" href="https://instagram.com/alvanteo.studio" rel="noopener">Ver no Instagram</a>
+        <ul class="galeria">
+          <li class="revelar"><a href="https://instagram.com/alvanteo.studio" rel="noopener"><img src="img/conceito-fio.jpg" alt="Conceito de agenda online para barbearia: a pessoa escolhe o serviço pelo celular" width="480" height="600" loading="lazy"><span>Agenda · barbearia</span></a></li>
+          <li class="revelar"><a href="https://instagram.com/alvanteo.studio" rel="noopener"><img src="img/conceito-kamber.jpg" alt="Conceito de painel para oficina: carros no pátio, ordens de serviço e quanto entrou na semana" width="480" height="600" loading="lazy"><span>Painel · oficina</span></a></li>
+          <li class="revelar"><a href="https://instagram.com/alvanteo.studio" rel="noopener"><img src="img/conceito-pulso.jpg" alt="Conceito de app de academia com treino do dia e aulas" width="480" height="600" loading="lazy"><span>App · academia</span></a></li>
+          <li class="revelar"><a href="https://instagram.com/alvanteo.studio" rel="noopener"><img src="img/conceito-rotina.jpg" alt="Conceito de mini-app que entende o gasto escrito do seu jeito" width="480" height="600" loading="lazy"><span>Mini-app com IA</span></a></li>
+        </ul>
+        <p class="conceitos__nota">Marcas fictícias, criadas para mostrar cada conceito.</p>
       </div>
     </section>
 
     <!-- 6. Dúvidas -->
-    <section class="duvidas claro" aria-labelledby="t-duvidas">
-      <div class="caixa caixa--estreita">
+    <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
+      <div class="caixa duvidas__in">
         <h2 id="t-duvidas" class="titulo-l revelar">Dúvidas</h2>
         <div class="duvidas__lista revelar">
           <details>
@@ -165,26 +223,29 @@
     <!-- 7. Chamada final -->
     <section class="final" aria-labelledby="t-final">
       <div class="caixa final__in revelar">
-        <h2 id="t-final" class="titulo-xl">Qual tarefa do seu negócio vira tela?</h2>
+        <p class="rotulo rotulo--lilas">Próximo passo</p>
+        <h2 id="t-final" class="final__titulo">Qual tarefa do seu negócio vira tela?</h2>
         <p class="final__texto">Conta no WhatsApp. A gente responde no mesmo dia útil.</p>
-        <a class="botao botao--papel botao--grande" data-wa href="https://instagram.com/alvanteo.studio">Falar no WhatsApp</a>
+        <a class="botao botao--papel botao--grande" data-wa href="https://instagram.com/alvanteo.studio">Falar no WhatsApp <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
 
-  <!-- 8. Rodapé -->
-  <footer class="rodape escuro">
+  <!-- Rodapé -->
+  <footer class="rodape">
     <div class="caixa">
+      <div class="rodape__topo">
+        <p class="rodape__frase">Sites, agenda e automação<br>para pequenos negócios.</p>
+        <nav class="rodape__links" aria-label="Rodapé">
+          <a href="#solucoes">Soluções</a>
+          <a href="#processo">Como funciona</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a href="https://instagram.com/alvanteo.studio" rel="noopener">Instagram</a>
+          <a data-wa href="https://instagram.com/alvanteo.studio">WhatsApp</a>
+        </nav>
+      </div>
       <img class="rodape__logo" src="logo.svg" alt="ALVANTEO" width="1000" height="152" loading="lazy">
-      <p class="rodape__linha">
-        <span>Estúdio brasileiro de tecnologia</span>
-        <span aria-hidden="true">·</span>
-        <a href="https://instagram.com/alvanteo.studio" rel="noopener">Instagram @alvanteo.studio</a>
-        <span aria-hidden="true">·</span>
-        <a data-wa href="https://instagram.com/alvanteo.studio">WhatsApp</a>
-        <span aria-hidden="true">·</span>
-        <span>© 2026 ALVANTEO</span>
-      </p>
+      <p class="rodape__base"><span>Estúdio de tecnologia · Brasil</span><span>© 2026 ALVANTEO</span></p>
     </div>
   </footer>
 

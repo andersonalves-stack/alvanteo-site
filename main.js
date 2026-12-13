@@ -63,6 +63,8 @@
       seta.setAttribute("aria-hidden", "true");
       b.appendChild(seta);
       b.addEventListener("click", function () { escolherSolucao(s.id); });
+      b.addEventListener("mouseenter", function () { previa(s.id); });
+      b.addEventListener("focus", function () { previa(s.id); });
       ld.appendChild(b);
     });
   }
@@ -76,6 +78,11 @@
     estado.passo = passo;
     for (var i = 1; i <= 3; i++) paineis[i].hidden = i !== passo;
     $("mont-n").textContent = String(passo);
+    $("montador").setAttribute("data-passo", String(passo));
+    var trilha = document.querySelectorAll(".mont__trilha li");
+    for (var k = 0; k < trilha.length; k++) {
+      trilha[k].className = k + 1 === passo ? "ativo" : (k + 1 < passo ? "feito" : "");
+    }
     voltar.hidden = passo === 1;
     if (passo === 1) {
       var s = estado.solucao && porId(D.solucoes, estado.solucao);
@@ -105,6 +112,9 @@
   function escolherNegocio(id) {
     estado.negocio = id;
     marcar("lista-negocios", id);
+    var neg = porId(D.negocios, id);
+    etiqueta("etq-neg", neg.botao);
+    if (!(estado.solucao && estado.pularPasso2)) { etiqueta("etq-dor", null); etiqueta("etq-tela", null); telaVazia(neg.naTela); }
     if (estado.solucao && estado.pularPasso2) {
       estado.pularPasso2 = false;
       mostrarResultado();
@@ -116,6 +126,7 @@
   function escolherSolucao(id) {
     estado.solucao = id;
     estado.pularPasso2 = false;
+    estado.previa = null;
     marcar("lista-dores", id);
     mostrarResultado();
   }
@@ -135,6 +146,9 @@
     ligarWa(botao, msg);
     botao.dataset.mensagem = msg;
     desenharTela(n, s);
+    etiqueta("etq-neg", n.botao);
+    etiqueta("etq-dor", s.dor);
+    etiqueta("etq-tela", s.nome);
     irPara(3);
     aviso.textContent = "";
     setTimeout(function () {
@@ -143,8 +157,12 @@
   }
 
   voltar.addEventListener("click", function () {
-    if (estado.passo === 3) irPara(2);
-    else if (estado.passo === 2) irPara(1);
+    if (estado.passo === 3) {
+      estado.previa = null;
+      irPara(2);
+    } else if (estado.passo === 2) {
+      irPara(1);
+    }
   });
 
   // ---------- Celular do passo 3 ----------
@@ -193,8 +211,34 @@
     }
   };
 
-  function desenharTela(n, s) {
+  function etiqueta(id, texto) {
+    var b = $(id);
+    if (!b) return;
+    b.textContent = texto || "—";
+    b.parentNode.classList.toggle("cheia", !!texto);
+  }
+
+  function telaVazia(nome) {
     var tela = $("cel-tela");
+    tela.classList.remove("montando");
+    tela.innerHTML = '<div class="ct-topo"><strong>' + esc(nome || "Seu negócio") + '</strong><span>Montador</span></div>' +
+      '<div class="ct-vazio"><i></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i>' +
+      '<p>' + (nome ? "Agora escolha a tarefa" : "Escolha o seu negócio") + '</p></div>';
+  }
+
+  function previa(id) {
+    if (estado.passo !== 2 || !estado.negocio) return;
+    if (!window.matchMedia("(min-width: 960px)").matches) return;
+    var n = porId(D.negocios, estado.negocio), s = porId(D.solucoes, id);
+    if (!n || !s || estado.previa === id) return;
+    estado.previa = id;
+    desenharTela(n, s);
+    etiqueta("etq-dor", s.dor);
+    etiqueta("etq-tela", s.nome);
+  }
+
+  function desenharTela(n, s, alvo) {
+    var tela = alvo || $("cel-tela");
     tela.classList.remove("montando");
     tela.innerHTML = '<div class="ct-topo"><strong>' + esc(n.naTela) + '</strong><span>' + esc(s.nome) + '</span></div>' + TELAS[s.id](n);
     // reinicia a animação
@@ -205,23 +249,56 @@
   // ---------- Cartões "O que a gente monta" ----------
   function criarCartoes() {
     var ul = $("lista-cartoes");
+    var exemplo = porId(D.negocios, "outro") || D.negocios[0];
     D.solucoes.forEach(function (s, i) {
       var li = el("li", "cartao revelar");
-      li.appendChild(el("span", "cartao__n", "0" + (i + 1)));
-      li.appendChild(el("h3", null, s.nome));
-      li.appendChild(el("p", "cartao__dor", s.dor));
-      li.appendChild(el("p", "cartao__res", s.resultado));
-      var b = el("button", "botao botao--acao", "Montar esta");
+      var vit = el("div", "cartao__vitrine");
+      vit.setAttribute("aria-hidden", "true");
+      vit.appendChild(el("span", "cartao__n", "0" + (i + 1)));
+      var cel = el("div", "cel");
+      var tela = el("div", "cel__tela");
+      cel.appendChild(tela);
+      vit.appendChild(cel);
+      li.appendChild(vit);
+      var corpo = el("div", "cartao__corpo");
+      corpo.appendChild(el("h3", null, s.nome));
+      var antes = el("p", "cartao__par");
+      antes.appendChild(el("span", null, "Antes"));
+      antes.appendChild(el("span", "cartao__dor", s.dor));
+      corpo.appendChild(antes);
+      var depois = el("p", "cartao__par cartao__par--depois");
+      depois.appendChild(el("span", null, "Depois"));
+      depois.appendChild(el("span", "cartao__res", s.resultado));
+      corpo.appendChild(depois);
+      var b = el("button", "botao botao--escuro", "Montar esta →");
       b.type = "button";
       b.setAttribute("aria-label", "Montar esta: " + s.nome);
       b.addEventListener("click", function () { montarEsta(s.id); });
-      li.appendChild(b);
+      corpo.appendChild(b);
+      li.appendChild(corpo);
       ul.appendChild(li);
+      desenharTela(exemplo, s, tela);
+      tela.classList.remove("montando");
     });
+    var cta = el("li", "cartao cartao--cta revelar");
+    var topo = el("div");
+    topo.appendChild(el("h3", null, "Não achou a sua tarefa?"));
+    var p = el("p", null, "Conta como você faz hoje. Se der para virar tela, a gente monta, com escopo fechado.");
+    p.style.marginTop = "12px";
+    topo.appendChild(p);
+    cta.appendChild(topo);
+    var a = el("a", "botao botao--papel", "Falar no WhatsApp →");
+    a.setAttribute("data-wa", "");
+    a.href = "https://instagram.com/alvanteo.studio";
+    cta.appendChild(a);
+    ul.appendChild(cta);
   }
 
   function montarEsta(id) {
     estado.solucao = id;
+    var sol = porId(D.solucoes, id);
+    etiqueta("etq-dor", sol.dor);
+    etiqueta("etq-tela", sol.nome);
     marcar("lista-dores", id);
     if (estado.negocio) {
       mostrarResultado();
@@ -256,7 +333,17 @@
     }, { threshold: 0 }).observe(topo);
   }
 
+  function barra() {
+    var b = $("barra");
+    if (!b) return;
+    var marcarBarra = function () { b.classList.toggle("rolou", window.pageYOffset > 24); };
+    window.addEventListener("scroll", marcarBarra, { passive: true });
+    marcarBarra();
+  }
+
   criarOpcoes();
+  telaVazia(null);
+  barra();
   criarCartoes();
   ligarTodos();
   revelar();
