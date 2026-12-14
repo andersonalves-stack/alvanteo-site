@@ -482,3 +482,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .diferenca__lista li { color: #4A4E59; }
 .diferenca__lista b { display: block; color: var(--grafite); margin-bottom: 4px; }
 @media (min-width: 900px) { .galeria--2 { grid-template-columns: repeat(2, minmax(0, 340px)); } }
+
+.prova { margin-top: 20px; padding: 18px 22px; border-left: 3px solid var(--ultramar); background: #fff; border-radius: 0 var(--raio) var(--raio) 0; color: #4A4E59; }
+.prova b { color: var(--grafite); }
+.prova a { color: var(--ultramar); white-space: nowrap; }
