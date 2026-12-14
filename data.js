@@ -36,34 +36,34 @@ window.ALVANTEO_DADOS = {
       dor: "Responder 'tem horário?' o dia inteiro",
       nome: "Agenda Completa",
       naMensagem: "a Agenda Completa",
-      resultado: "O cliente marca sozinho, recebe lembrete e você vê o dia inteiro numa tela.",
+      resultado: "O cliente marca sozinho, você lembra com um toque e vê o dia inteiro numa tela.",
       itens: [
         "O cliente marca sozinho pelo link",
-        "Confirmação e lembrete no WhatsApp",
+        "Confirmação e lembrete no WhatsApp com um toque",
         "Painel do dia: quem vem, quem faltou, quanto entrou"
       ]
     },
     {
       id: "whats",
-      dor: "Responder a mesma pergunta todo dia no WhatsApp",
-      nome: "WhatsApp automático · primeiro passo",
-      naMensagem: "WhatsApp automático",
-      resultado: "As perguntas de sempre ganham resposta na hora, sem você.",
+      dor: "Meu cliente procura e não me acha, ou fica sem resposta",
+      nome: "Pronto no Google e no WhatsApp · primeiro passo",
+      naMensagem: "o Pronto no Google e no WhatsApp",
+      resultado: "Em um dia, quem procura acha você no Google e recebe resposta na hora.",
       itens: [
-        "As perguntas repetidas respondidas sozinhas",
-        "Horário, preço e endereço na hora",
-        "Você só entra quando precisa"
+        "Perfil do Google com horário, fotos e avaliações",
+        "IA do WhatsApp Business respondendo no seu jeito",
+        "Link da agenda na bio"
       ]
     },
     {
       id: "site",
       dor: "Meu cliente me procura no Google e não acha",
-      nome: "Site enxuto · primeiro passo",
+      nome: "Site que o Google e as IAs encontram",
       naMensagem: "site ou página enxuta",
       resultado: "Quem procura o seu negócio encontra e chama no WhatsApp.",
       itens: [
         "Página rápida com seu WhatsApp e endereço",
-        "Aparece no Google com o nome do seu negócio",
+        "Serviços, horário e endereço que o Google e as IAs leem",
         "Pronta para o link da bio"
       ]
     }
