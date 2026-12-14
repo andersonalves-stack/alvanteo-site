@@ -214,7 +214,7 @@
   function etiqueta(id, texto) {
     var b = $(id);
     if (!b) return;
-    b.textContent = texto || "—";
+    b.textContent = texto || "…";
     b.parentNode.classList.toggle("cheia", !!texto);
   }
 
@@ -270,7 +270,7 @@
       depois.appendChild(el("span", null, "Depois"));
       depois.appendChild(el("span", "cartao__res", s.resultado));
       corpo.appendChild(depois);
-      var b = el("button", "botao botao--escuro", "Montar esta →");
+      var b = el("button", "botao botao--escuro", "Montar esta");
       b.type = "button";
       b.setAttribute("aria-label", "Montar esta: " + s.nome);
       b.addEventListener("click", function () { montarEsta(s.id); });
@@ -283,11 +283,11 @@
     var cta = el("li", "cartao cartao--cta revelar");
     var topo = el("div");
     topo.appendChild(el("h3", null, "Ainda não sabe qual é o seu?"));
-    var p = el("p", null, "Conta como você marca horário hoje. A gente indica o plano certo, com valor fechado por escrito.");
+    var p = el("p", null, "Conta como você marca hoje e a gente indica o plano.");
     p.style.marginTop = "12px";
     topo.appendChild(p);
     cta.appendChild(topo);
-    var a = el("a", "botao botao--papel", "Falar no WhatsApp →");
+    var a = el("a", "botao botao--papel", "Falar no WhatsApp");
     a.setAttribute("data-wa", "");
     a.href = "https://instagram.com/alvanteo.studio";
     cta.appendChild(a);
