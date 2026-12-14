@@ -249,7 +249,7 @@
   // ---------- Cartões "O que a gente monta" ----------
   function criarCartoes() {
     var ul = $("lista-cartoes");
-    var exemplo = porId(D.negocios, "outro") || D.negocios[0];
+    var exemplo = porId(D.negocios, "barbearia") || D.negocios[0];
     D.solucoes.forEach(function (s, i) {
       var li = el("li", "cartao revelar");
       var vit = el("div", "cartao__vitrine");
@@ -282,8 +282,8 @@
     });
     var cta = el("li", "cartao cartao--cta revelar");
     var topo = el("div");
-    topo.appendChild(el("h3", null, "Não achou a sua tarefa?"));
-    var p = el("p", null, "Conta como você faz hoje. Se der para virar tela, a gente monta, com escopo fechado.");
+    topo.appendChild(el("h3", null, "Ainda não sabe qual é o seu?"));
+    var p = el("p", null, "Conta como você marca horário hoje. A gente indica o plano certo, com valor fechado por escrito.");
     p.style.marginTop = "12px";
     topo.appendChild(p);
     cta.appendChild(topo);

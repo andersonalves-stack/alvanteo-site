@@ -458,3 +458,27 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cel__tela.montando .ct-corpo > :nth-child(5) { animation-delay: .88s; }
 .cel__tela.montando > .ct-corpo { animation: none; }
 @keyframes montar { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ---------- Planos (ref.: Land-book · Firsty "Choose your plan" e Claude.ai pricing) ---------- */
+.planos { padding: 32px 0 96px; background: var(--papel); }
+@media (min-width: 1024px) { .planos { padding: 48px 0 128px; } }
+.planos__lista { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 8px; }
+@media (min-width: 900px) { .planos__lista { grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; } }
+.plano { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px 24px 30px; background: #fff; border: 1px solid var(--linha-clara); border-radius: var(--raio); }
+.plano__nome { font-weight: 800; font-stretch: 110%; letter-spacing: -0.02em; font-size: 1.5rem; line-height: 1.1; }
+.plano__para { color: #5B5F6B; }
+.plano__itens { display: grid; gap: 10px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--linha-clara); }
+.plano__itens li { display: flex; gap: 10px; align-items: baseline; }
+.plano__itens li::before { content: "≥"; font-family: var(--mono); color: var(--ultramar); flex: none; }
+.plano--destaque { background: var(--grafite); color: var(--papel); border-color: var(--grafite); box-shadow: 0 30px 60px -30px rgba(58,46,245,.55); }
+.plano--destaque .plano__para { color: var(--nevoa); }
+.plano--destaque .plano__itens { border-top-color: rgba(255,255,255,.14); }
+.plano--destaque .plano__itens li::before { color: var(--ultramar-claro); }
+.plano__selo { align-self: flex-start; font-family: var(--mono); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--ultramar); color: #fff; }
+.diferenca { margin-top: 40px; padding: 28px 24px; border: 1px solid var(--linha-clara); border-radius: var(--raio); background: #fff; }
+.diferenca__titulo { font-weight: 800; font-stretch: 110%; letter-spacing: -0.02em; font-size: 1.375rem; }
+.diferenca__lista { display: grid; gap: 14px; margin-top: 18px; }
+@media (min-width: 900px) { .diferenca__lista { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+.diferenca__lista li { color: #4A4E59; }
+.diferenca__lista b { display: block; color: var(--grafite); margin-bottom: 4px; }
+@media (min-width: 900px) { .galeria--2 { grid-template-columns: repeat(2, minmax(0, 340px)); } }

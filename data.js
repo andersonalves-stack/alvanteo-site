@@ -7,7 +7,7 @@
 */
 window.ALVANTEO_DADOS = {
   // Mensagem dos botões gerais de WhatsApp (barra do topo, chamada final, rodapé e botão flutuante)
-  mensagemGeral: "Oi! Vim pelo site da ALVANTEO e quero um orçamento.",
+  mensagemGeral: "Oi! Vi o site da ALVANTEO e quero saber da agenda para o meu negócio.",
 
   // Mensagem do botão "Quero isso no meu negócio" (passo 3)
   mensagemMontador: "Oi! Vim pelo site da ALVANTEO. Tenho {negocio} e quero: {solucao}.",
@@ -17,12 +17,11 @@ window.ALVANTEO_DADOS = {
   // naTela: cabeçalho do celular desenhado no passo 3
   // naMensagem: como o negócio entra na frase "Tenho ..." (com o artigo certo)
   negocios: [
-    { id: "barbearia", botao: "Barbearia ou salão", naTela: "Sua barbearia", naMensagem: "uma barbearia ou um salão" },
+    { id: "barbearia", botao: "Barbearia", naTela: "Sua barbearia", naMensagem: "uma barbearia" },
+    { id: "salao", botao: "Salão de beleza", naTela: "Seu salão", naMensagem: "um salão de beleza" },
+    { id: "estetica", botao: "Estética, cílios ou unhas", naTela: "Seu estúdio", naMensagem: "um estúdio de estética" },
     { id: "clinica", botao: "Clínica ou consultório", naTela: "Sua clínica", naMensagem: "uma clínica ou um consultório" },
-    { id: "academia", botao: "Academia ou estúdio", naTela: "Sua academia", naMensagem: "uma academia ou um estúdio" },
-    { id: "oficina", botao: "Oficina", naTela: "Sua oficina", naMensagem: "uma oficina" },
-    { id: "loja", botao: "Loja ou restaurante", naTela: "Sua loja", naMensagem: "uma loja ou um restaurante" },
-    { id: "outro", botao: "Outro negócio", naTela: "Seu negócio", naMensagem: "um negócio" }
+    { id: "outro", botao: "Outro com horário marcado", naTela: "Seu negócio", naMensagem: "um negócio de horário marcado" }
   ],
 
   // Passo 2 e cartões de "O que a gente monta"
@@ -33,33 +32,21 @@ window.ALVANTEO_DADOS = {
   // itens: os 3 itens com ✓ do passo 3
   solucoes: [
     {
-      id: "site",
-      dor: "Meu cliente me procura no Google e não acha",
-      nome: "Site ou página enxuta",
-      naMensagem: "site ou página enxuta",
-      resultado: "Quem procura o seu negócio encontra e chama no WhatsApp.",
-      itens: [
-        "Página rápida com seu WhatsApp e endereço",
-        "Aparece no Google com o nome do seu negócio",
-        "Pronta para o link da bio"
-      ]
-    },
-    {
       id: "agenda",
       dor: "Responder 'tem horário?' o dia inteiro",
-      nome: "Agenda online",
-      naMensagem: "agenda online",
-      resultado: "O cliente marca sozinho e você para de responder horário.",
+      nome: "Agenda Completa",
+      naMensagem: "a Agenda Completa",
+      resultado: "O cliente marca sozinho, recebe lembrete e você vê o dia inteiro numa tela.",
       itens: [
         "O cliente marca sozinho pelo link",
         "Confirmação e lembrete no WhatsApp",
-        "Remarcar em um toque"
+        "Painel do dia: quem vem, quem faltou, quanto entrou"
       ]
     },
     {
       id: "whats",
       dor: "Responder a mesma pergunta todo dia no WhatsApp",
-      nome: "WhatsApp automático",
+      nome: "WhatsApp automático · primeiro passo",
       naMensagem: "WhatsApp automático",
       resultado: "As perguntas de sempre ganham resposta na hora, sem você.",
       itens: [
@@ -69,27 +56,15 @@ window.ALVANTEO_DADOS = {
       ]
     },
     {
-      id: "sistema",
-      dor: "Controlar tudo em caderno ou planilha",
-      nome: "Planilha que vira painel",
-      naMensagem: "planilha que vira painel",
-      resultado: "O que importa do seu dia numa tela só, no celular.",
+      id: "site",
+      dor: "Meu cliente me procura no Google e não acha",
+      nome: "Site enxuto · primeiro passo",
+      naMensagem: "site ou página enxuta",
+      resultado: "Quem procura o seu negócio encontra e chama no WhatsApp.",
       itens: [
-        "O que importa numa tela no celular",
-        "Quanto entra na semana sem fazer conta",
-        "Uma base só, sem 7 versões"
-      ]
-    },
-    {
-      id: "app",
-      dor: "Uma tarefa chata que se repete todo dia",
-      nome: "Mini-app com IA",
-      naMensagem: "mini-app com IA",
-      resultado: "A tarefa repetida vira uma frase que você escreve.",
-      itens: [
-        "Você escreve uma frase e vira registro",
-        "Organizado por valor, data e categoria",
-        "Feito para a rotina do seu negócio"
+        "Página rápida com seu WhatsApp e endereço",
+        "Aparece no Google com o nome do seu negócio",
+        "Pronta para o link da bio"
       ]
     }
   ]
